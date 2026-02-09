@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Plus, Video, Loader2 } from "lucide-react"
+import { Plus, Video as VideoIcon, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -63,7 +63,7 @@ export default function DashboardPage() {
           </div>
         ) : videos.length === 0 ? (
           <Card className="flex flex-col items-center justify-center py-16">
-            <Video className="h-12 w-12 text-muted-foreground" />
+            <VideoIcon className="h-12 w-12 text-muted-foreground" />
             <CardTitle className="mt-4">No videos yet</CardTitle>
             <CardContent className="mt-2 text-center text-muted-foreground">
               Create your first AI video to get started
@@ -86,7 +86,7 @@ export default function DashboardPage() {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <Video className="h-12 w-12 text-muted-foreground" />
+                        <VideoIcon className="h-12 w-12 text-muted-foreground" />
                       </div>
                     )}
                   </div>

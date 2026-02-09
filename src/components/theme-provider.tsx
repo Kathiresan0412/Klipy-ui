@@ -20,21 +20,27 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system")
   const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light")
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const root = window.document.documentElement
+    setMounted(true)
     const stored = localStorage.getItem("klipy-theme") as Theme | null
     if (stored) setThemeState(stored)
+  }, [])
 
+  useEffect(() => {
+    if (!mounted) return
+    const root = window.document.documentElement
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
     const getResolved = () => {
       if (theme === "system") return mediaQuery.matches ? "dark" : "light"
       return theme
     }
-    setResolvedTheme(getResolved())
+    const resolved = getResolved()
+    setResolvedTheme(resolved)
     root.classList.remove("light", "dark")
-    root.classList.add(getResolved())
-  }, [theme])
+    root.classList.add(resolved)
+  }, [theme, mounted])
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
